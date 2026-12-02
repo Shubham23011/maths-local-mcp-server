@@ -1,3 +1,4 @@
+import os
 from fastmcp import FastMCP
 
 # Create MCP server
@@ -47,4 +48,9 @@ def modulus(a: float, b: float) -> float:
 # ============================================================
 
 if __name__ == "__main__":
-    mcp.run()
+    transport = os.environ.get("MCP_TRANSPORT", "").lower()
+    if transport == "sse" or os.environ.get("PORT"):
+        port = int(os.environ.get("PORT", 8080))
+        mcp.run(transport="sse", host="0.0.0.0", port=port)
+    else:
+        mcp.run()
